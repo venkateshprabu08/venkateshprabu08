@@ -17,6 +17,8 @@ jobs:
   cards:
     runs-on: ubuntu-latest
     steps:
+      # the cards action commits into this checkout, so it has to come first
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       # pinned to the commit of the v0.13.0 "release" branch so it can't change under us
       - uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1
         env:
@@ -24,3 +26,5 @@ jobs:
         with:
           USERNAME: ${{ github.repository_owner }}
           TIME_ZONE: Asia/Kolkata
+          THEME: solarized        # only build the theme the README uses
+          NAME: Venkatesh Prabu
