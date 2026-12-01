@@ -1,0 +1,26 @@
+# Builds the GitHub stats cards shown in README.md and commits them to this repo.
+# Runs once a day, and whenever this file changes or you press "Run workflow".
+name: Profile summary cards
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 06:00 IST every day
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/profile-cards.yml"]
+
+permissions:
+  contents: write   # lets the job commit the generated SVG cards
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      # pinned to the commit of the v0.13.0 "release" branch so it can't change under us
+      - uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          TIME_ZONE: Asia/Kolkata
