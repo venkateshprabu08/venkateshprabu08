@@ -22,15 +22,7 @@ I had an old desktop sitting unused, so I turned it into **linus**, my own Linux
 
 ## 🐧 linus, my homelab
 
-<a href="https://venkateshprabu.me/homelab/"><img src="assets/homelab-diagram.png" width="100%" alt="Architecture diagram of linus: my devices reach it over Tailscale, public visitors reach the music demo through Tailscale Funnel and the website through Cloudflare; services include Homepage, Navidrome, Immich, Portainer, Pi-hole, File Browser and OpenSSH, with storage on a 1 TB disk."></a>
-
-| | |
-|---|---|
-| **host** | old HP desktop · Intel Pentium J3710 (4 cores) · 1 TB disk · Ubuntu Server 24.04 |
-| **services** | Immich (photo backup) · Navidrome (music) · Pi-hole (ad blocking) · Homepage + Glances (live stats) · Portainer |
-| **access** | Tailscale private VPN; nothing opened on the router |
-| **security** | ufw deny-by-default · SSH keys only · non-root containers with memory limits |
-| **health** | weekly SMART disk self-tests · memory log every 5 minutes |
+<p align="center"><a href="https://venkateshprabu.me/homelab/"><img src="assets/linus-architecture.png" width="680" alt="Architecture of linus, an old HP desktop (Pentium J3710, 4 GB RAM, 1 TB disk, Ubuntu Server 24.04). I connect from anywhere over Tailscale, home devices over Wi-Fi, and anyone online reaches the music demo through Tailscale Funnel; the website is hosted on Cloudflare. Services: Immich, Navidrome, Navidrome demo, File Browser; Pi-hole, Tailscale, OpenSSH, ufw firewall; Homepage, Glances, Portainer, Docker. memlog and smartd run on timers. Everything is saved on the 1 TB disk."></a></p>
 
 **→ [See how it all connects](https://venkateshprabu.me/homelab/)**
 
